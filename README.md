@@ -10,7 +10,7 @@ A simple Pong game built with HTML, CSS, and JavaScript.
    - `S` - Move paddle down
 3. **Right Player** controls:
    - `↑` (Arrow Up) - Move paddle up
-   - `↓` (Arrow Down) - Move paddle down
+   - `↓` (Arrow Down) - Move paddle down 
 4. Hit the ball with your paddle to keep it in play
 5. Score points when the ball passes your opponent's paddle
 
