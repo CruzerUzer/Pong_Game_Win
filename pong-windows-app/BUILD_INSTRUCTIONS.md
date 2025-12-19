@@ -66,3 +66,5 @@ This will take a few minutes. When it's done, you'll find your installer at:
 - Look in the `dist` folder inside `pong-windows-app`
 - The file will be named something like "Pong Game Setup 1.0.0.exe"
 
+
+
