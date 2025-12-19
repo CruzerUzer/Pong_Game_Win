@@ -43,20 +43,80 @@ const ball = {
 let leftScore = 0;
 let rightScore = 0;
 
+// Game state
+let isPaused = false;
+let backgroundColor = '#000000';
+let leftPaddleColor = '#ffffff';
+let rightPaddleColor = '#ffffff';
+
 // Keyboard state
 const keys = {};
 
 // Handle key presses
 document.addEventListener('keydown', (e) => {
     keys[e.key] = true;
+    // Toggle pause with Spacebar
+    if (e.key === ' ') {
+        e.preventDefault();
+        togglePause();
+    }
 });
 
 document.addEventListener('keyup', (e) => {
     keys[e.key] = false;
 });
 
+// Pause button functionality
+document.getElementById('pauseButton').addEventListener('click', togglePause);
+
+function togglePause() {
+    isPaused = !isPaused;
+    const pauseButton = document.getElementById('pauseButton');
+    const pauseMessage = document.getElementById('pauseMessage');
+    
+    if (isPaused) {
+        pauseButton.textContent = 'Resume';
+        pauseMessage.classList.add('show');
+    } else {
+        pauseButton.textContent = 'Pause';
+        pauseMessage.classList.remove('show');
+    }
+}
+
+// Player name inputs
+document.getElementById('leftPlayerName').addEventListener('input', (e) => {
+    const name = e.target.value || 'Player 1';
+    document.getElementById('leftPlayerNameDisplay').textContent = name;
+});
+
+document.getElementById('rightPlayerName').addEventListener('input', (e) => {
+    const name = e.target.value || 'Player 2';
+    document.getElementById('rightPlayerNameDisplay').textContent = name;
+});
+
+// Paddle color pickers
+document.getElementById('leftPaddleColor').addEventListener('input', (e) => {
+    leftPaddleColor = e.target.value;
+});
+
+document.getElementById('rightPaddleColor').addEventListener('input', (e) => {
+    rightPaddleColor = e.target.value;
+});
+
+// Background color picker
+document.getElementById('backgroundColor').addEventListener('input', (e) => {
+    backgroundColor = e.target.value;
+});
+
 // Update paddle positions based on keyboard input
 function updatePaddles() {
+    // Don't update if paused
+    if (isPaused) {
+        leftPaddle.speed = 0;
+        rightPaddle.speed = 0;
+        return;
+    }
+
     // Left paddle: W (up) and S (down)
     if (keys['w'] || keys['W']) {
         leftPaddle.speed = -paddleSpeed;
@@ -93,6 +153,9 @@ function updatePaddles() {
 
 // Update ball position and handle collisions
 function updateBall() {
+    // Don't update if paused
+    if (isPaused) return;
+
     // Move ball
     ball.x += ball.speedX;
     ball.y += ball.speedY;
@@ -144,8 +207,8 @@ function resetBall() {
 
 // Draw everything on the canvas
 function draw() {
-    // Clear canvas
-    ctx.fillStyle = '#000';
+    // Clear canvas with background color
+    ctx.fillStyle = backgroundColor;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     // Draw center line
@@ -157,12 +220,15 @@ function draw() {
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // Draw paddles
-    ctx.fillStyle = '#fff';
+    // Draw paddles with their colors
+    ctx.fillStyle = leftPaddleColor;
     ctx.fillRect(leftPaddle.x, leftPaddle.y, leftPaddle.width, leftPaddle.height);
+    
+    ctx.fillStyle = rightPaddleColor;
     ctx.fillRect(rightPaddle.x, rightPaddle.y, rightPaddle.width, rightPaddle.height);
 
     // Draw ball
+    ctx.fillStyle = '#fff';
     ctx.fillRect(ball.x, ball.y, ball.size, ball.size);
 
     // Update score display

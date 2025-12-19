@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pong Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Pong</h1>
+        
+        <div class="controls-panel">
+            <div class="player-settings">
+                <div class="player-setting">
+                    <label for="leftPlayerName">Left Player Name:</label>
+                    <input type="text" id="leftPlayerName" value="Player 1" maxlength="15">
+                    <label for="leftPaddleColor">Paddle Color:</label>
+                    <input type="color" id="leftPaddleColor" value="#ffffff">
+                </div>
+                <div class="player-setting">
+                    <label for="rightPlayerName">Right Player Name:</label>
+                    <input type="text" id="rightPlayerName" value="Player 2" maxlength="15">
+                    <label for="rightPaddleColor">Paddle Color:</label>
+                    <input type="color" id="rightPaddleColor" value="#ffffff">
+                </div>
+            </div>
+            <div class="game-settings">
+                <label for="backgroundColor">Background Color:</label>
+                <input type="color" id="backgroundColor" value="#000000">
+                <button id="pauseButton">Pause</button>
+            </div>
+        </div>
+        
+        <div class="score">
+            <span id="leftPlayerNameDisplay">Player 1</span>: <span id="leftScore">0</span> - 
+            <span id="rightPlayerNameDisplay">Player 2</span>: <span id="rightScore">0</span>
+        </div>
+        <div class="canvas-wrapper">
+            <canvas id="gameCanvas"></canvas>
+            <div id="pauseMessage" class="pause-message">PAUSED</div>
+        </div>
+        <div class="instructions">
+            <p><strong>Left Player:</strong> W (up) / S (down)</p>
+            <p><strong>Right Player:</strong> ↑ (up) / ↓ (down)</p>
+            <p><strong>Pause:</strong> Press Spacebar or click Pause button</p>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
+
